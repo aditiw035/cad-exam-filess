@@ -1,0 +1,24 @@
+---
+- name: Configure Apache Web Server
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Update package repository
+      apt:
+        update_cache: yes
+
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+
+    - name: Start Apache service
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Create custom webpage
+      copy:
+        content: "Welcome to Ansible Server Configuration!"
+        dest: /var/www/html/index.html

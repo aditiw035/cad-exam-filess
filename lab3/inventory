@@ -1,0 +1,2 @@
+[webservers]
+target ansible_host=<TARGET_SERVER_PRIVATE_IP> ansible_user=ubuntu
